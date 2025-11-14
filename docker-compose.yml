@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  backend:
+    container_name: diarization-api
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEVICE=cpu
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN:-}
+      - PYTHONPATH=/app
+    volumes:
+      - ./output:/app/output
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+      - model-cache:/root/.cache  # Cache for downloaded models
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# Declare volumes at the bottom
+volumes:
+  model-cache:
+    driver: local
+

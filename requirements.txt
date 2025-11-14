@@ -1,0 +1,55 @@
+# Core Audio Processing
+torch>=2.0.0
+torchaudio>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+librosa>=0.10.0
+soundfile>=0.12.0
+resampy>=0.4.2
+
+# Speaker Diarization (Optional - will use fallback if not available)
+# pyannote.audio>=3.1.0  # Uncomment if you have Hugging Face token
+# pyannote.core>=5.0.0
+# speechbrain>=0.5.16  # Has compatibility issues with newer torchaudio
+
+# ASR Models
+openai-whisper>=20231117
+transformers>=4.35.0
+funasr>=1.0.0
+modelscope>=1.9.0
+
+# Audio Separation & Enhancement
+demucs>=4.0.0
+asteroid>=0.6.0
+
+# Speaker Recognition
+resemblyzer>=0.0.1
+webrtcvad>=2.0.10
+
+# Web Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0
+python-multipart>=0.0.6
+
+# Visualization
+matplotlib>=3.8.0
+plotly>=5.18.0
+dash>=2.14.0
+
+# Utilities
+pydantic>=2.5.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+aiofiles>=23.2.1
+python-dotenv>=1.0.0
+
+# GPU Support (optional, install based on CUDA version)
+# torch-audio[cuda]  # Uncomment if using CUDA
+
+# Additional dependencies
+onnxruntime>=1.16.0
+onnxruntime-gpu>=1.16.0  # For GPU inference
+pyaudio>=0.2.13  # For real-time audio input
+pydub>=0.25.1
+

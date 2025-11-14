@@ -1,0 +1,91 @@
+# Target Speaker Diarization System Configuration
+
+# Device Configuration
+device: "cpu"  # "cuda" or "cpu" - use "cpu" for Docker compatibility
+device_id: 0
+
+# Model Paths
+models:
+  diarization:
+    pyannote_model: "pyannote/speaker-diarization-3.1"
+    campp_model: "speechbrain/spkrec-ecapa-voxceleb"
+  
+  asr:
+    default: "whisper"  # "whisper", "paraformer", "sensevoice"
+    whisper:
+      model_size: "base"  # "tiny", "base", "small", "medium", "large"
+      language: null  # null for auto-detect
+    paraformer:
+      model_path: "damo/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch"
+    sensevoice:
+      model_path: "damo/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch"
+  
+  speaker_recognition:
+    model: "speechbrain/spkrec-ecapa-voxceleb"
+    embedding_dim: 192
+  
+  separation:
+    model: "mossformer2"
+    checkpoint_path: null  # Will download if null
+  
+  enhancement:
+    denoising: true
+    restoration: true
+
+# Processing Parameters
+processing:
+  sample_rate: 16000
+  chunk_length: 30.0  # seconds
+  overlap: 0.5  # overlap ratio between chunks
+  vad_threshold: 0.5
+  min_speaker_duration: 0.5  # minimum segment duration in seconds
+  max_speakers: 10
+  
+# Speaker Recognition
+speaker_recognition:
+  similarity_threshold: 0.7
+  embedding_extraction:
+    window_size: 1.5  # seconds
+    hop_size: 0.75  # seconds
+
+# ASR Parameters
+asr:
+  beam_size: 5
+  temperature: 0.0
+  best_of: 5
+  patience: 1.0
+  condition_on_previous_text: true
+  initial_prompt: null
+  suppress_tokens: [-1]
+  without_timestamps: false
+
+# Streaming Configuration
+streaming:
+  enabled: true
+  chunk_size: 1600  # samples (0.1s at 16kHz)
+  buffer_size: 48000  # samples (3s at 16kHz)
+  latency_target: 0.5  # seconds
+  rtf_target: 1.0  # real-time factor target
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_file_size: 100  # MB
+  allowed_extensions: ["wav", "mp3", "flac", "m4a"]
+  cors_origins: ["*"]
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/system.log"
+
+# Output
+output:
+  save_separated_audio: true
+  save_intermediate: false
+  output_format: "json"  # "json", "srt", "txt"
+  include_confidence: true
+  include_timestamps: true
+
